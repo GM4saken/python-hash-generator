@@ -42,3 +42,7 @@ print(hash_bytes(b"hello", "md5"))
 ```console
 python -m unittest -v
 ```
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
