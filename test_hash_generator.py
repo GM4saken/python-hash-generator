@@ -27,6 +27,16 @@ class HashGeneratorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unsupported hash algorithm"):
             hash_generator.hash_bytes(b"data", "not-a-real-algorithm")
 
+    def test_hash_bytes_supports_shake_digest_size(self):
+        self.assertEqual(
+            hash_generator.hash_bytes(b"hello", "shake_128", digest_size=16),
+            hashlib.shake_128(b"hello").hexdigest(16),
+        )
+
+    def test_hash_bytes_rejects_nonpositive_digest_size(self):
+        with self.assertRaisesRegex(ValueError, "digest_size must be greater than zero"):
+            hash_generator.hash_bytes(b"data", "sha256", digest_size=0)
+
     def test_hash_file_reads_in_chunks(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "payload.bin"
@@ -56,6 +66,23 @@ class HashGeneratorTests(unittest.TestCase):
             text=True,
         )
         self.assertEqual(result.stdout.strip(), hashlib.sha256(b"hello").hexdigest())
+
+    def test_main_hashes_with_shake(self):
+        result = subprocess.run(
+            [
+                sys.executable,
+                "hash_generator.py",
+                "hello",
+                "-a",
+                "shake_256",
+                "--digest-size",
+                "16",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.stdout.strip(), hashlib.shake_256(b"hello").hexdigest(16))
 
     def test_main_rejects_multiple_sources(self):
         result = subprocess.run(
