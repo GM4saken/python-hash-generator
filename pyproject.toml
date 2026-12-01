@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-hash-generator"
+version = "0.1.0"
+description = "Generate cryptographic hashes from text, files, or standard input."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+
+[project.scripts]
+hash-generator = "hash_generator:main"
+
+[tool.setuptools]
+py-modules = ["hash_generator"]
