@@ -26,25 +26,25 @@ hash-generator "hello world"
 Hash text:
 
 ```console
-python hash_generator.py "hello world"
-python hash_generator.py "hello world" --algorithm sha512
-python hash_generator.py "hello world" --algorithm shake_256 --digest-size 48
+hash-generator "hello world"
+hash-generator "hello world" --algorithm sha512
+hash-generator "hello world" --algorithm shake_256 --digest-size 48
 ```
 
 Hash a file:
 
 ```console
-python hash_generator.py --file path/to/file
-python hash_generator.py --file path/to/file -a sha1
+hash-generator --file path/to/file
+hash-generator --file path/to/file -a sha1
 ```
 
 Hash standard input:
 
 ```console
-echo hello | python hash_generator.py --stdin
+echo hello | hash-generator --stdin
 ```
 
-The default algorithm is `sha256`. Run `python hash_generator.py --help` to see the supported algorithms.
+The default algorithm is `sha256`. Run `hash-generator --help` to see the supported algorithms.
 For SHAKE algorithms, `--digest-size` sets the output length in bytes (default: 32). MD5 and SHA-1 are included for legacy compatibility, but are not recommended where collision resistance matters. Do not use this utility for password storage; use a dedicated password-hashing algorithm such as Argon2, scrypt, or bcrypt.
 
 ## Python API
