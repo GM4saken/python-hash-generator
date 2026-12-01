@@ -1,6 +1,26 @@
 # python-hash-generator
 A Python command-line utility for generating cryptographic hashes from text and files.
 
+## Installation
+
+Install the latest version from GitHub:
+
+```console
+python -m pip install git+https://github.com/GM4saken/python-hash-generator.git
+```
+
+Or, from a local clone of this repository:
+
+```console
+python -m pip install .
+```
+
+After installation, run the `hash-generator` command:
+
+```console
+hash-generator "hello world"
+```
+
 ## Usage
 
 Hash text:
