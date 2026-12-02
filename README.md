@@ -63,6 +63,10 @@ print(hash_bytes(b"hello", "md5"))
 python -m unittest -v
 ```
 
+## ⚠️ Disclaimer
+This tool is intended for educational purposes, and security research. 
+
+
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
