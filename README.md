@@ -1,6 +1,8 @@
 # Python-hash-generator
 A Python command-line utility for generating cryptographic hashes from text and files.
 
+![Python Hash Generator](py-hash-generator.jpg)
+
 ## Installation
 
 Install the latest version from GitHub:
@@ -45,7 +47,7 @@ echo hello | hash-generator --stdin
 ```
 
 The default algorithm is `sha256`. Run `hash-generator --help` to see the supported algorithms.
-For SHAKE algorithms, `--digest-size` sets the output length in bytes (default: 32). MD5 and SHA-1 are included for legacy compatibility, but are not recommended where collision resistance matters. Do not use this utility for password storage; use a dedicated password-hashing algorithm such as Argon2, scrypt, or bcrypt.
+For SHAKE algorithms, `--digest-size` sets the output length in bytes (default: 32). MD5 and SHA-1 are included for legacy compatibility, but are not recommended where collision resistance matters[...]
 
 ## Python API
 
